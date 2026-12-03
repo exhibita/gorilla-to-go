@@ -49,7 +49,7 @@ export function pagePath(type, slug) {
 // "page" is used for the pages of the index (/blog/page/2/), and build.js does not treat
 // blog/author as a blog post.
 const RESERVED = {
-    page: new Set(['blog', 'gallery', 'images', 'img', 'css', 'js', 'fonts', 'templates', 'skeletons', 'assets']),
+    page: new Set(['blog', 'gallery', 'images', 'img', 'css', 'js', 'fonts', 'templates', 'skeletons', 'includes', 'assets']),
     blog: new Set(['page', 'author']),
     gallery: new Set(['page'])
 };
