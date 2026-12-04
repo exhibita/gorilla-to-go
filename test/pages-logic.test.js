@@ -16,8 +16,8 @@ test('every other Markdown file under src/ is a page', () => {
     assert.deepEqual(classifyPath('src/blog/a/b/index.md'), { type: 'page', slug: 'blog/a/b' });
 });
 
-test('templates, skeletons, HTML files and files outside src/ are not pages', () => {
-    for (const path of ['src/templates/x.md', 'src/skeletons/readme.md', 'src/index.html', 'README.md', 'docs/UPGRADE-v2.md', 'src/blog/x/index.MD.bak']) {
+test('templates, skeletons, includes, HTML files and files outside src/ are not pages', () => {
+    for (const path of ['src/templates/x.md', 'src/skeletons/readme.md', 'src/includes/x.md', 'src/includes/index.md', 'src/index.html', 'README.md', 'docs/UPGRADE-v2.md', 'src/blog/x/index.MD.bak']) {
         assert.equal(classifyPath(path), null, path);
     }
 });

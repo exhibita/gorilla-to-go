@@ -51,7 +51,7 @@ test('slugProblem refuses an address that a page uses already', () => {
 });
 
 test('slugProblem refuses a page address that is a folder of the site', () => {
-    for (const folder of ['blog', 'gallery', 'images', 'css', 'js', 'templates', 'skeletons', 'fonts']) {
+    for (const folder of ['blog', 'gallery', 'images', 'css', 'js', 'templates', 'skeletons', 'includes', 'fonts']) {
         assert.equal(slugProblem(folder, { type: 'page', existingPaths: [] }), 'The site uses this address for its own files. Use a different address.', folder);
     }
     assert.equal(slugProblem('images', { type: 'blog', existingPaths: [] }), null, '/blog/images/ is fine');

@@ -10,7 +10,7 @@ export function classifyPath(path) {
     const match = String(path).match(/^src\/(.+)\.md$/);
     if (!match) return null;
     const parts = match[1].split('/');
-    if (parts[0] === 'templates' || parts[0] === 'skeletons') return null;
+    if (parts[0] === 'templates' || parts[0] === 'skeletons' || parts[0] === 'includes') return null;
     const isIndex = parts.at(-1) === 'index';
     const slugParts = isIndex ? parts.slice(0, -1) : parts;
     if (slugParts.length === 0) return { type: 'page', slug: 'index' };
